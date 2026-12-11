@@ -2,6 +2,16 @@
 
 MeshCore is a lightweight, portable C++ library that enables multi-hop packet routing for embedded projects using LoRa and other packet radios. It is designed for developers who want to create resilient, decentralized communication networks that work without the internet.
 
+## About this fork
+
+This is the **BKWSU-UK** fork (`bkwsu-custom` branch). It tracks upstream MeshCore with a small number of custom changes.
+
+Key differences from upstream:
+
+- **Clock sync handling when the device clock is ahead** — in the companion firmware, if the app sets a time more than one hour behind the device clock, the clock is set back, any contact timestamps in the future are corrected and saved, and the device reboots. Upstream rejects any attempt to set the clock backwards.
+
+GPS power management for solar-powered nodes (such as the Seeed SenseCAP Solar Node P1-Pro) was previously a custom patch here, but is now provided by upstream. To power the GPS down between fixes, use `gps on` and `gps period <value>` (for example `gps period 1h`). See [GPS](./docs/cli_commands.md#gps-when-gps-support-is-compiled-in) in the CLI command reference.
+
 ## 🔍 What is MeshCore?
 
 MeshCore now supports a range of LoRa devices, allowing for easy flashing without the need to compile firmware manually. Users can flash a pre-built binary using tools like Adafruit ESPTool and interact with the network through a serial console.
